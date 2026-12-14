@@ -5,7 +5,7 @@ export default function Follow() {
       <h2>Follow Us @Modimal</h2>
       <div className="follow-grid">
         {[1, 2, 3, 4, 5].map(id => (
-          <img key={id} src={images.home['instagram-0' + id]} alt="" />
+          <img loading="lazy" key={id} src={images.home['instagram-0' + id]} alt="" />
         ))}
       </div>
     </section>

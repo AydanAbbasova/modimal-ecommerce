@@ -14,7 +14,7 @@ export default function ProductCard({ product, showBadge = false }) {
     <article className="product-card">
       <Link to={'/products/' + _id}>
         <div className="product-photo">
-          <img src={imageUrl(images[0])} alt="" />
+          <img loading="lazy" src={imageUrl(images[0])} alt="" />
           {showBadge && product.isNew && <span className="new-badge">New</span>}
           {(!product.inStock || product.stockQuantity <= 0) && <span className="sold-out">Out Of Stock</span>}
           <span className="product-next">Next</span>

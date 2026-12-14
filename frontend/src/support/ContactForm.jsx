@@ -47,7 +47,7 @@ export default function ContactForm({ mobile = false }) {
         <Field name={name} aria-label={label} placeholder={label} required={name !== 'order'}
           type={name === 'email' ? 'email' : undefined}
           aria-invalid={Boolean(errors[name])} aria-describedby={errors[name] ? name + '-error' : undefined} />
-        {errors[name] && <small id={name + '-error'}>{errors[name]}</small>}
+        {errors[name] && <small role="alert" id={name + '-error'}>{errors[name]}</small>}
       </div>
     })}
     <label>
@@ -55,7 +55,7 @@ export default function ContactForm({ mobile = false }) {
         aria-describedby={errors.privacy ? 'privacy-error' : undefined} />
       {content.privacy}
     </label>
-    {errors.privacy && <small id="privacy-error">{errors.privacy}</small>}
+    {errors.privacy && <small role="alert" id="privacy-error">{errors.privacy}</small>}
     <button type="submit">Send</button>
     {checked && <p role="status">Online submission is unavailable. Your message has not been sent.</p>}
   </form>

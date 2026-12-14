@@ -100,7 +100,7 @@ Static editorial images use HTTPS Cloudinary URLs in [images.js](frontend/src/da
 
 ## Responsive Design
 
-CSS layouts adapt across desktop, tablet and mobile. Review widths are 1440, 1280, 1024, 768, 390, 360 and 320 px. Seven reference exports were available for pixel comparisons. Remaining layouts rely on Figma layer data. Live product text and font availability affect wrapping.
+CSS layouts adapt across desktop, tablet and mobile. The hero image has high priority. Below-the-fold photos use native lazy loading. Checkout and sustainability screens load on demand. Review widths are 1440, 1280, 1024, 768, 390, 360 and 320 px. Seven reference exports were available for pixel comparisons. Remaining layouts rely on Figma layer data. Live product text and font availability affect wrapping.
 
 ## Testing
 
@@ -116,7 +116,16 @@ Tests cover filters, sorting, navigation, catalog consistency, variants, stock l
 
 ### Optional browser regression
 
-With both local servers running, Chrome installed and Playwright Core available to Node, run `npm run test:browser` in `frontend`. If Playwright Core is installed outside the project, set `NODE_PATH` to its parent node_modules folder. The test uses the Vite development server, reads real catalog data and intercepts login and checkout in an isolated browser. It checks required fields, price totals, duplicate submission, conflict recovery, retry and cart clearing. The application keeps checkout submission locked.
+Keep both servers running on their default ports and install Google Chrome. The optional suite uses Playwright Core 1.66.0 outside the application. In PowerShell, from `frontend`, use the following commands. Skip the install line if that version is already available in the test folder.
+
+```powershell
+$tools = Join-Path $env:TEMP 'modimal-browser-check'
+npm.cmd install --prefix "$tools" --no-save --ignore-scripts playwright-core@1.66.0
+$env:NODE_PATH = Join-Path $tools 'node_modules'
+npm.cmd run test:browser
+```
+
+Use an authorized development catalog with at least one in-stock product that has sizes and two units available. The test uses the Vite development server, reads real catalog data and intercepts login and checkout in an isolated browser. It covers API loading and retry, seven navigation widths, keyboard dismissal, missing routes, wishlist and bag persistence, quantity changes, required fields, price totals, duplicate submission, conflict recovery and cart clearing. The application keeps checkout submission locked.
 
 ## Known Limitations
 

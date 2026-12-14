@@ -152,6 +152,7 @@
   }
 
   .newsletter label {
+    translate: 0 1px;
     max-width: 311px;
   }
 

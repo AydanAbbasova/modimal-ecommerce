@@ -11,6 +11,22 @@ export default function ProductDetails() {
   return <ProductPage key={id} id={id} />
 }
 
+// StrictMode can clean up the first effect before its request starts.
+function loadProductData(load, onSuccess, onError) {
+  const controller = new AbortController()
+  const { signal } = controller
+  queueMicrotask(async () => {
+    if (signal.aborted) return
+    try {
+      const data = await load(signal)
+      if (!signal.aborted) onSuccess(data)
+    } catch (error) {
+      if (!signal.aborted) onError(error)
+    }
+  })
+  return () => controller.abort()
+}
+
 function ProductPage({ id }) {
   const [product, setProduct] = useState(null)
   const [error, setError] = useState('')
@@ -23,11 +39,9 @@ function ProductPage({ id }) {
       setError('missing')
       return
     }
-    const controller = new AbortController()
-    getProduct(id, controller.signal).then(setProduct).catch(err => {
-      if (!controller.signal.aborted) setError(err.response?.status === 404 ? 'missing' : 'failed')
+    return loadProductData(signal => getProduct(id, signal), setProduct, error => {
+      setError(error.response?.status === 404 ? 'missing' : 'failed')
     })
-    return () => controller.abort()
   }, [id, attempt])
 
   if (!product) return (
@@ -98,11 +112,7 @@ function Information({ product }) {
 function Suggestions({ product }) {
   const [items, setItems] = useState([])
   useEffect(() => {
-    const controller = new AbortController()
-    getSuggestions(product, controller.signal).then(setItems).catch(() => {
-      if (!controller.signal.aborted) setItems(null)
-    })
-    return () => controller.abort()
+    return loadProductData(signal => getSuggestions(product, signal), setItems, () => setItems(null))
   }, [product])
   if (!items) return <p role="status">Suggestions unavailable.</p>
   if (!items.length) return null

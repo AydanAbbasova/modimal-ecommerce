@@ -15,7 +15,7 @@ export default function Collection() {
       <div className="collection-grid">
         {categories.map(([key, label, slug]) => (
           <Link key={key} className={key} to={'/collection?category=' + slug}>
-            <span className="category-photo"><img src={images.home[key]} alt="" /></span>
+            <span className="category-photo"><img loading="lazy" src={images.home[key]} alt="" /></span>
             <span className="home-link">{label}</span>
           </Link>
         ))}

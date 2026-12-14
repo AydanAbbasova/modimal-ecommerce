@@ -36,7 +36,9 @@ function Dropdown({ menu }) {
 
 export function Navigation({ active, setActive }) {
   return (
-    <nav className="desktop-nav" aria-label="Main" onMouseLeave={() => setActive(null)}
+    <nav className="desktop-nav" aria-label="Main" onMouseLeave={event => {
+        if (!event.currentTarget.querySelector(':focus-visible')) setActive(null)
+      }}
       onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setActive(null)
       }}>

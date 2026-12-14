@@ -8,11 +8,17 @@ import ProductDetails from './product/ProductDetails'
 import ModiweekPage from './modiweek/ModiweekPage'
 import Wishlist from './wishlist/Wishlist'
 import ShoppingBag from './cart/ShoppingBag'
-import Checkout from './checkout/Checkout'
-import Sustainability from './sustainability/Sustainability'
+import { lazy, Suspense } from 'react'
 import Support from './support/Support'
 import AuthForm from './auth/AuthForm'
 import Account, { ProtectedRoute } from './auth/Account'
+
+const Checkout = lazy(() => import('./checkout/Checkout'))
+const Sustainability = lazy(() => import('./sustainability/Sustainability'))
+
+function deferred(element) {
+  return <Suspense fallback={<p role="status">Loading…</p>}>{element}</Suspense>
+}
 
 const unavailable = {
   'new-in/tees': 'Tees',
@@ -37,7 +43,7 @@ function NewInCategory({ label }) {
 }
 
 export const router = createBrowserRouter([
-  { path: '/checkout', element: <Checkout /> },
+  { path: '/checkout', element: deferred(<Checkout />) },
   {
     path: '/',
     element: <Layout />,
@@ -45,9 +51,9 @@ export const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: 'faqs', element: <Support /> },
       { path: 'contact', element: <Support contact /> },
-      { path: 'sustainability', element: <Sustainability /> },
-      { path: 'sustainability/mission', element: <Sustainability /> },
-      { path: 'sustainability/materials', element: <Sustainability materials /> },
+      { path: 'sustainability', element: deferred(<Sustainability />) },
+      { path: 'sustainability/mission', element: deferred(<Sustainability />) },
+      { path: 'sustainability/materials', element: deferred(<Sustainability materials />) },
       { path: 'collection', element: <ShopAll /> },
       { path: 'shop-all', element: <ShopAll /> },
       { path: 'plus-size', element: <ShopAll key="plus-size" plusSize /> },

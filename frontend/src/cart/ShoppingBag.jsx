@@ -11,8 +11,12 @@ export function BagPanel({ close }) {
   const empty = useSelector(state => !state.cart.length)
   useEffect(() => {
     const panel = dialog.current
+    const trigger = document.activeElement
     panel.showModal()
-    return () => panel.close()
+    return () => {
+      panel.close()
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true })
+    }
   }, [])
   return (
     <dialog ref={dialog} className={'bag-panel' + (empty ? ' empty' : '')}

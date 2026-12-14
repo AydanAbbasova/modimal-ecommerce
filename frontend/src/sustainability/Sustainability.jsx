@@ -31,7 +31,7 @@ function Topics() {
     {mission.cards.map(({ id, title, image }) => {
       const card = <>
         <span className="topic-photo">
-          <img src={images.mission[image]} alt="" />
+          <img loading="lazy" src={images.mission[image]} alt="" />
           {id === 'product-care' && <img className="care-label" src={images.mission[mission.care]} alt="" />}
           {id === 'packaging' && <><PackagingMark size="small" /><PackagingMark size="large" /></>}
         </span>
@@ -58,7 +58,7 @@ function Mission({ mobile }) {
     <section id="our-suppliers">
       <h2>{mission.people}</h2>
       <div className="people-grid">
-        {mission.photos.map(src => <img key={src} src={images.mission[src]} alt="" />)}
+        {mission.photos.map(src => <img loading="lazy" key={src} src={images.mission[src]} alt="" />)}
         <img className="award" src={images.mission[mission.award]} alt="" />
       </div>
       <span className="topic-label">{mission.suppliers}</span>

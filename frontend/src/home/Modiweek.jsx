@@ -25,7 +25,7 @@ export function DayCards({ current }) {
       {Object.entries(looks).map(([day, photo]) => (
         <article key={day}>
           <Link to={'/modiweek/' + day} aria-current={current === day ? 'page' : undefined}>
-            <img src={photo} alt="" />
+            <img loading="lazy" src={photo} alt="" />
             <span className="product-next">Next</span>
             <h3>{day}</h3>
           </Link>

@@ -1,6 +1,51 @@
 const assert = require('node:assert/strict')
 const { chromium } = require('playwright-core')
 
+async function verifyStorefront(page, origin) {
+  const catalog = /\/api\/products\?/
+  let release
+  const pending = new Promise(resolve => { release = resolve })
+  await page.route(catalog, async route => {
+    await pending
+    await route.fulfill({ status: 503, json: { success: false } })
+  })
+  await page.goto(origin + '/collection', { waitUntil: 'domcontentloaded' })
+  await page.waitForSelector('.shop-results[aria-busy=true]')
+  release()
+  await page.waitForSelector('.shop-results [role=alert]')
+  await page.unroute(catalog)
+  await page.click('.shop-results [role=alert] button')
+  await page.waitForSelector('.shop-grid article')
+
+  for (const width of [1440, 1280, 1024, 768, 390, 360, 320]) {
+    await page.setViewportSize({ width, height: 800 })
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
+    if (width <= 1050) {
+      await page.click('.toggle')
+      await page.waitForSelector('.mobile-nav')
+      await page.keyboard.press('Escape')
+      await page.waitForSelector('.toggle:focus')
+    } else {
+      const menu = page.locator('.desktop-nav button').first()
+      await menu.press('Enter')
+      await page.waitForSelector('.dropdown')
+      await page.keyboard.press('Escape')
+      assert.equal(await menu.getAttribute('aria-expanded'), 'false')
+    }
+  }
+
+  await page.locator('.shop-grid .wish-action').first().click()
+  await page.reload()
+  await page.waitForSelector('.shop-grid .wish-action[aria-pressed=true]')
+  await page.click('.wishlist')
+  await page.waitForSelector('.wish-grid article')
+  await page.goto(origin + '/missing-route-test')
+  await page.waitForSelector('.route-notice h1')
+  await page.click('.route-notice a')
+  await page.waitForSelector('.sellers article')
+  await page.setViewportSize({ width: 1440, height: 900 })
+}
+
 async function verify(page) {
   const origin = 'http://localhost:5173'
   const email = 'demo@example.test'
@@ -46,8 +91,17 @@ async function verify(page) {
     return route.abort()
   })
 
+  await verifyStorefront(page, origin)
   await page.goto(origin + '/login')
   await page.evaluate(item => localStorage.setItem('modimal.cart', JSON.stringify([item])), line)
+  await page.goto(origin + '/shopping-bag')
+  await page.waitForSelector('.cart-summary a')
+  await page.click('[aria-label="Decrease quantity"]')
+  await page.reload()
+  await page.waitForSelector('.cart-summary a')
+  assert.equal((await cart())[0].quantity, 1)
+  await page.click('[aria-label="Increase quantity"]')
+  assert.deepEqual(await cart(), [line])
   await page.goto(origin + '/checkout')
   await page.fill('[name=email]', email)
   await page.fill('[name=password]', crypto.randomUUID())
@@ -56,6 +110,13 @@ async function verify(page) {
   await page.waitForSelector('.address-preview')
   await proceed()
   assert.equal(await page.getAttribute('[name=country]', 'aria-invalid'), 'true')
+  await page.fill('[name=email]', 'invalid')
+  await page.fill('[name=phone]', 'abc')
+  await proceed()
+  for (const name of ['email', 'phone']) {
+    assert.equal(await page.getAttribute('[name=' + name + ']', 'aria-invalid'), 'true')
+  }
+  await page.fill('[name=email]', email)
   const fields = { first: 'Demo', last: 'User', country: 'Test', address: 'Example',
     city: 'Test', zip: '12345', phone: '+12345678901' }
   for (const [name, value] of Object.entries(fields)) await page.fill('[name=' + name + ']', value)

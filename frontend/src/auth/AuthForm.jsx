@@ -95,23 +95,23 @@ export default function AuthForm({ register = false }) {
         <fieldset disabled={loading}>
           {register && <>
             <input aria-label="First Name" name="first" placeholder="First Name" autoComplete="given-name"
-              aria-invalid={Boolean(errors.name)} />
+              aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'auth-name-error' : undefined} />
             <input aria-label="Last Name" name="last" placeholder="Last Name" autoComplete="family-name"
-              aria-invalid={Boolean(errors.name)} />
-            {errors.name && <small role="alert">{errors.name}</small>}
+              aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'auth-name-error' : undefined} />
+            {errors.name && <small id="auth-name-error" role="alert">{errors.name}</small>}
           </>}
           <input aria-label="Email" type="email" name="email" placeholder="Email" autoComplete="email"
-            required aria-invalid={Boolean(errors.email)} />
-          {errors.email && <small role="alert">{errors.email}</small>}
+            required aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'auth-email-error' : undefined} />
+          {errors.email && <small id="auth-email-error" role="alert">{errors.email}</small>}
           <div className="password-field">
             <input aria-label="Password" name="password" placeholder="Password" type={visible ? 'text' : 'password'}
-              required autoComplete={register ? 'new-password' : 'current-password'} aria-invalid={Boolean(errors.password)} />
+              required autoComplete={register ? 'new-password' : 'current-password'} aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? 'auth-password-error' : undefined} />
             <button type="button" aria-pressed={visible} aria-label={visible ? 'Hide password' : 'Show password'}
               onClick={() => setVisible(!visible)}>
               {visible ? 'Hide' : <img src="/ui/visibility-off.svg" alt="" />}
             </button>
           </div>
-          {errors.password && <small role="alert">{errors.password}</small>}
+          {errors.password && <small id="auth-password-error" role="alert">{errors.password}</small>}
         </fieldset>
         {!register && <button className="forgot" title="Password reset is unavailable" type="button" disabled>Forgot Your Password?</button>}
         {errors.form && <small role="alert">{errors.form}</small>}

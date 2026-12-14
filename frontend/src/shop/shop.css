@@ -220,7 +220,7 @@
 
 .shop-filters details[open] summary {
   background: transparent;
-  color: var(--primary);
+  color: var(--primary-600);
 }
 
 .shop-filters details[open] summary::after {
@@ -440,6 +440,10 @@ body:has(.shop dialog[open]) {
     line-height: 17px;
   }
 
+  .shop-heading nav {
+    translate: 0 -8px;
+  }
+
   .shop-heading a, .shop-heading h1 {
     padding-inline: 8px;
   }
@@ -494,12 +498,22 @@ body:has(.shop dialog[open]) {
   }
 
   .banner-dots button {
+    position: relative;
     border-radius: 50%;
     background: var(--gray-500);
     width: 8px;
     min-height: 8px;
     height: 8px;
   }
+
+  .banner-dots button::after {
+    content: '';
+    position: absolute;
+    inset: -8px -2px;
+  }
+
+  .banner-dots button:first-child::after { left: -14px; }
+  .banner-dots button:last-child::after { right: -14px; }
 
   .banner-dots [aria-pressed=true] {
     width: 12px;
