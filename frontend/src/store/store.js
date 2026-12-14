@@ -5,15 +5,19 @@ import cart, { cartKey } from './cartSlice'
 
 export const store = configureStore({ reducer: { wishlist, auth, cart } })
 
-function persistShoppingState() {
-  try {
-    const { wishlist, cart } = store.getState()
-    localStorage.setItem(storageKey, JSON.stringify(wishlist))
-    localStorage.setItem(cartKey, JSON.stringify(cart))
-  } catch {
-    // Storage can be unavailable in private browsing. Redux still works in memory.
-  }
-}
+let previous = store.getState()
 
-persistShoppingState()
-store.subscribe(persistShoppingState)
+store.subscribe(() => {
+  const current = store.getState()
+  try {
+    if (current.wishlist !== previous.wishlist) {
+      localStorage.setItem(storageKey, JSON.stringify(current.wishlist))
+    }
+    if (current.cart !== previous.cart) {
+      localStorage.setItem(cartKey, JSON.stringify(current.cart))
+    }
+  } catch {
+    // Redux remains usable when browser storage is unavailable.
+  }
+  previous = current
+})

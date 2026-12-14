@@ -25,7 +25,7 @@ export default function Welcome() {
       <h1 id="welcome-title">Welcome To Modimal</h1>
       <p>Elegance In Simplicity, Earth’s Harmony</p>
       <strong>Is It Your First Experience On Modimal?</strong>
-      <button className="auth-submit" disabled title="Unavailable">Create Your Own Style</button>
+      <button className="auth-submit" disabled title="No style destination is available">Create Your Own Style</button>
     </dialog>
   </>
 }

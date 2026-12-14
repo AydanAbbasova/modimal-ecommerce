@@ -32,9 +32,13 @@ export default function Header({ onSearch, searching, openBag }) {
         setActive(null)
       }
     }
+    const mobile = window.matchMedia('(max-width: 1050px)')
+    const close = () => setActive(null)
+    mobile.addEventListener('change', close)
     document.addEventListener('keydown', dismiss)
     document.addEventListener('pointerdown', dismiss)
     return () => {
+      mobile.removeEventListener('change', close)
       document.removeEventListener('keydown', dismiss)
       document.removeEventListener('pointerdown', dismiss)
     }

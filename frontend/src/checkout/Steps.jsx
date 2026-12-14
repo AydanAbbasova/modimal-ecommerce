@@ -28,41 +28,57 @@ export function OrderSummary({ rows }) {
   )
 }
 
-function Preview({ labels }) {
-  return labels.map(label => <span className="preview-field" key={label}>{label}</span>)
+const shippingFields = [
+  ['country', 'Country/Region'], ['first', 'First Name'], ['last', 'Last Name'],
+  ['company', 'Company (Optional)'], ['address', 'Address'],
+  ['extra', 'Apartment, Suite, Etc. (Optional)'], ['zip', 'Postal Code'], ['city', 'City'], ['phone', 'Phone'],
+]
+const billingFields = [
+  ['name', 'Name'], ['email', 'Email'], ['country', 'Country'], ['address', 'Address Line 1'],
+  ['extra', 'Address Line 2'], ['city', 'City / Suburb'], ['zip', 'Zip / Postcode'], ['phone', 'Phone'],
+]
+
+function Field({ field, label, values, update, readOnly = false }) {
+  const type = field === 'email' ? 'email' : field === 'phone' ? 'tel' : 'text'
+  return <input className="preview-field" name={field} aria-label={label} placeholder={label}
+    type={type} value={values[field] || ''} readOnly={readOnly} maxLength={120}
+    required={!['extra', 'company'].includes(field)}
+    onChange={event => update({ ...values, [field]: event.target.value })} />
 }
 
-export function Information({ user }) {
+export function Information({ address, update }) {
   return <>
-    <label>Contact<input name="email" type="email" readOnly value={user.email || ''} /></label>
+    <label>Contact<Field field="email" label="Email" values={address} update={update} /></label>
     <label className="preview-option"><input disabled type="checkbox" />Email Me With News And Offers</label>
     <h2>Shipping Address</h2>
     <div className="address-preview">
-      <Preview labels={['Country/Region', 'First Name', 'Last Name', 'Company (Optional)', 'Address',
-        'Apartment, Suite, Etc. (Optional)', 'Postal Code', 'City', 'Phone']} />
+      {shippingFields.map(([field, label]) =>
+        <Field key={field} field={field} label={label} values={address} update={update} />)}
     </div>
     <label className="preview-option"><input disabled type="checkbox" />Save This Information For Next Time</label>
-    <p>Demo only. Address fields are inactive. No shipping details are collected.</p>
   </>
 }
 
-export function Shipping({ user, change }) {
+export function Shipping({ address, change }) {
+  const destination = [address.first + ' ' + address.last, address.company, address.address,
+    address.extra, address.city, address.zip, address.country, address.phone].filter(Boolean).join(', ')
   return <section className="shipping-preview">
-    <p>Contact <span>{user.email}</span><button type="button" onClick={change}>Change</button></p>
-    <p>Ship To <span>Unavailable in demo</span></p>
+    <p>Contact <span>{address.email}</span><button type="button" onClick={change}>Change</button></p>
+    <p>Ship To <span>{destination}</span><button type="button" onClick={change}>Change</button></p>
     <h2>Shipping Method</h2>
     <p>Shipping options, rates and delivery dates are unavailable in this demo.</p>
   </section>
 }
 
-export function Payment({ user }) {
+export function Payment({ address, billing, update, same, setSame }) {
+  const values = same ? { ...address, name: address.first + ' ' + address.last } : billing
   return <div className="payment-preview">
     <section>
       <h2>Billing Address</h2>
-      <label><input type="radio" disabled />Same As Shipping Address</label>
-      <label><input type="radio" disabled />Use A Different Billing Address</label>
-      <Preview labels={[user.name || 'Name', user.email || 'Email', 'Country', 'Address Line 1', 'Address Line 2',
-        'City / Suburb', 'Zip / Postcode', 'Phone']} />
+      <label><input name="billing" type="radio" checked={same} onChange={() => setSame(true)} />Same As Shipping Address</label>
+      <label><input name="billing" type="radio" checked={!same} onChange={() => setSame(false)} />Use A Different Billing Address</label>
+      {billingFields.map(([field, label]) =>
+        <Field key={field + same} field={field} label={label} values={values} update={update} readOnly={same} />)}
     </section>
     <section>
       <h2>Payment</h2>

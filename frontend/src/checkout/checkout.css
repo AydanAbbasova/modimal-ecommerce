@@ -31,7 +31,7 @@
   cursor: pointer;
 }
 .checkout nav button::before { content: '›'; margin-right: clamp(8px, 2vw, 32px); color: var(--gray-600); }
-.checkout nav [aria-current] { font-weight: 700; color: var(--primary-700); }
+.checkout nav [aria-current] { cursor: default; font-weight: 700; color: var(--primary-700); }
 .checkout button:disabled { cursor: default; }
 :is(.checkout,.checkout-result) :focus-visible { outline: 2px solid var(--primary-600); outline-offset: 3px; }
 :is(.checkout,.checkout-result) :is(a:not(.brand),button:enabled):hover { text-decoration: underline; }
@@ -39,7 +39,7 @@
 .checkout h2 { font-size: inherit; font-weight: 400; margin: 24px 0 16px; }
 .checkout form p, .checkout .preview-option, .payment-preview label { font-size: 14px; }
 .checkout [role=alert], .checkout-result:has([role=alert]) h1 { color: var(--error); }
-.checkout input[type=email], .preview-field {
+.preview-field {
   display: block;
   background: white;
   border: 1px solid var(--gray-600);
@@ -49,12 +49,10 @@
   height: 40px;
   width: 100%;
   color: var(--gray-700);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   min-width: 0;
 }
-.checkout input[type=email], .checkout .preview-option { display: block; margin-top: 8px; }
+.checkout label input[type=email], .checkout .preview-option { display: block; margin-top: 8px; }
 .address-preview { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 24px; }
 .address-preview :is(:first-child,:nth-child(n+4):nth-child(-n+6),:last-child) { grid-column: 1/-1; }
 .checkout-controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 56px; font-size: 14px; }
@@ -81,14 +79,16 @@
 .order-summary h2 { text-align: center; margin: 0 0 40px; line-height: 28px; font-size: 20px; font-weight: 600; }
 .order-summary article { display: flex; gap: 10px; margin-bottom: 32px; font-size: 14px; }
 .order-summary article img { width: 29%; height: 163px; object-fit: cover; }
-.order-summary article div { flex: 1; }
+.order-summary article div { flex: 1; min-width: 0; }
 .order-summary article span { display: block; }
 .order-summary del { margin-right: 4px; color: var(--gray-700); }
 .order-summary article > strong { align-self: end; }
 .order-summary p { display: flex; justify-content: space-between; margin: 8px 0; }
 .order-summary p:last-child { margin-top: 16px; font-weight: 600; }
 .shipping-preview p { display: flex; gap: 16px; margin: 0; border-bottom: 1px solid var(--gray-400); padding: 24px 0; }
-.shipping-preview span { flex: 1; }
+.shipping-preview span { flex: 1; min-width: 0; }
+.preview-field[aria-invalid=true] { border-color: var(--error); }
+span.preview-field { height: auto; min-height: 40px; line-height: 20px; padding-block: 9px; }
 .shipping-preview h2 { border-bottom: 1px solid var(--gray-400); padding-bottom: 16px; }
 .step-3 form { grid-column: 1/-1; margin-top: 8px; }
 .payment-preview { display: grid; grid-template-columns: 32% 49%; gap: 10.5%; }
@@ -109,14 +109,22 @@
 .checkout-result p { font-size: 18px; }
 .checkout-result .checkout-action { margin: 48px auto 24px; width: min(392px,100%); }
 @media (min-width: 901px) {
-  .step-3 form:has(.payment-preview) { position: relative; }
-  .step-3 .payment-preview section:last-child p:last-child { margin-top: 176px; }
+  .step-3 form:has(.payment-preview) {
+    display: grid;
+    grid-template-columns: 32% 49%;
+    column-gap: 10.5%;
+    align-content: start;
+  }
+  .step-3 .payment-preview { display: contents; }
+  .payment-preview section:first-child { grid-row: 1/3; }
+  .step-3 form > p { grid-column: 1/-1; }
+  .step-3 .payment-preview section:last-child p:last-child { margin-top: 24px; }
   .payment-preview section:last-child > div:first-of-type { margin-top: 41px; }
   .payment-preview section:first-child label:last-of-type { margin-bottom: 31px; }
   .step-2 form { width: 104%; }
   .step-2 .checkout-action { min-height: 48px; }
   .step-1 .checkout-action { width: min(392px,66%); }
-  .step-3 form:has(.payment-preview) .checkout-controls { position: absolute; top: 395px; width: 49%; }
+  .step-3 form:has(.payment-preview) .checkout-controls { grid-area: 2/2; margin: 16px 0 0; }
   .step-2 .checkout-controls { margin-top: 329px; }
 }
 @media (max-width: 900px) {

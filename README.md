@@ -112,13 +112,17 @@ npm test
 npm run build
 ```
 
-Tests cover filters, navigation, catalog consistency, variants and stock. The integration test expects the populated teaching catalog. The build emits `frontend/dist`.
+Tests cover filters, sorting, navigation, catalog consistency, variants, stock limits, cart quantities and wishlist state. The integration test expects the populated teaching catalog. The build emits `frontend/dist`.
+
+### Optional browser regression
+
+With both local servers running, Chrome installed and Playwright Core available to Node, run `npm run test:browser` in `frontend`. If Playwright Core is installed outside the project, set `NODE_PATH` to its parent node_modules folder. The test uses the Vite development server, reads real catalog data and intercepts login and checkout in an isolated browser. It checks required fields, price totals, duplicate submission, conflict recovery, retry and cart clearing. The application keeps checkout submission locked.
 
 ## Known Limitations
 
-- Checkout is a preview. Live submission and payment remain disabled. Authentication and checkout regression tests used isolated mocks.
+- Shipping and billing addresses are editable during checkout. They stay in component memory and are never included in API requests. Shipping rates, order submission and payment remain unavailable. Authentication and checkout regression tests used isolated mocks.
 - Social login, email verification, contact delivery and newsletter subscription are unavailable in this client. Contact fields support local validation.
-- Fabric filtering and bundle actions depend on available API data. Some menu destinations show availability notices.
+- Fabric filtering and bundle actions depend on available API data. Tees, Fall Collection, Privacy, Terms, Copyright, Returns, Club, Careers and Visit Us show availability notices. The Welcome button has no confirmed prototype destination. Modiweek supports choosing individual products from a day, with no automatic bundle selection.
 - Short service interruptions can cause HTTP 503. Local favorites and bag state are browser-specific.
 
 ## Author

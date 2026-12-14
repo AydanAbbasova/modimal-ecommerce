@@ -79,8 +79,8 @@ body:has(.bag-panel[open]) { overflow: hidden; }
 .cart-product strong, .cart-color, .cart-size {
   display: block;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 .cart-product strong { color: var(--black); line-height: 22px; }
 .cart-size, .cart-color { position: absolute; left: 150px; top: 47px; max-width: calc(49% - 160px); }

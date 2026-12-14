@@ -5,7 +5,7 @@ import { menus, destination } from './menus'
 function MenuLinks({ menu, links }) {
   return links.map(label => (
     menu.path === '/plus-size' && label === 'Tees'
-      ? <a key={label} aria-disabled="true">{label}</a>
+      ? <a key={label} aria-disabled="true" title="No Tees category is available">{label}</a>
       : <Link key={label} to={destination(menu, label)}>{label}</Link>
   ))
 }

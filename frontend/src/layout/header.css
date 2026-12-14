@@ -26,6 +26,10 @@
   padding-right: 8px;
 }
 
+@media (min-width: 1051px) {
+  .toolbar .brand { position: relative; left: 1px; }
+}
+
 .brand {
   width: 184px;
   text-align: center;

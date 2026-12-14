@@ -106,8 +106,9 @@ function Catalog({ plusSize = false, searchPage = false, collection, title }) {
   function apply(next) {
     if (panelOpen) dialog.current.close()
     if (next.toString() === params.toString()) return
-    if (term) next.set('q', term)
-    setParams(next, { preventScrollReset: true, state: location.state })
+    const updated = new URLSearchParams(next)
+    if (term) updated.set('q', term)
+    setParams(updated, { preventScrollReset: true, state: location.state })
   }
 
   if (searchPage && !term) return null

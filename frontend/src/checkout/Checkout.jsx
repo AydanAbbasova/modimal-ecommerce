@@ -20,11 +20,13 @@ const errors = {
 }
 
 function Result({ receipt, rows, error, retry }) {
+  const title = useRef(null)
+  useEffect(() => { title.current.focus() }, [])
   return (
     <main className="checkout-result">
       <Logo />
       <img width="65" src={'/ui/checkout-' + (receipt ? 'success' : 'error') + '.svg'} alt="" />
-      <h1>{receipt ? 'Payment Successful' : 'Sorry, Payment Failed'}</h1>
+      <h1 ref={title} tabIndex={-1}>{receipt ? 'Payment Successful' : 'Sorry, Payment Failed'}</h1>
       <p>Demo only. No order or payment was made.</p>
       {receipt ? <>
         <p>Thank you for choosing Modimal.</p>
@@ -54,14 +56,31 @@ export default function Checkout() {
   return <Flow key={JSON.stringify(lines)} lines={lines} user={user} confirm={setReceipt} />
 }
 
+function validateField(input) {
+  const value = input.value.trim()
+  let error = ''
+  if (input.required && !value) error = 'This field is required.'
+  else if (input.type === 'email' && (input.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))) {
+    error = 'Enter a valid email address.'
+  } else if (input.type === 'tel' && (!/^\+?[\d ()-]+$/.test(value) || !/^\d{7,15}$/.test(value.replace(/\D/g, '')))) {
+    error = 'Enter a phone number with 7 to 15 digits.'
+  }
+  input.setCustomValidity(error)
+  input.setAttribute('aria-invalid', String(Boolean(error)))
+}
+
 function Flow({ lines, user, confirm }) {
   const dispatch = useDispatch()
   const [step, setStep] = useState(1)
+  const [address, setAddress] = useState({ email: user.email })
+  const [billing, setBilling] = useState({ email: user.email, name: user.name })
+  const [same, setSame] = useState(true)
   const [rows, setRows] = useState([])
   const [busy, setBusy] = useState(true)
   const [warning, setWarning] = useState('')
   const [failure, setFailure] = useState('')
   const [attempt, setAttempt] = useState(0)
+  const formRef = useRef(null)
   const request = useRef(null)
   const locked = useRef(false)
   const [key] = useState(() => crypto.randomUUID())
@@ -79,7 +98,10 @@ function Flow({ lines, user, confirm }) {
     return () => request.current.abort()
   }, [lines, attempt])
 
-  useEffect(() => { window.scrollTo(0, 0) }, [step, failure])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    formRef.current?.focus({ preventScroll: true })
+  }, [step, failure])
 
   function go(next) {
     setStep(next)
@@ -90,10 +112,9 @@ function Flow({ lines, user, confirm }) {
   async function next(event) {
     event.preventDefault()
     if (locked.current || busy || (step === 3 && !canSubmit)) return
-    if (step === 1 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email || '')) {
-      setWarning('A valid account email is required.')
-      return
-    }
+    const form = event.currentTarget
+    form.querySelectorAll('input.preview-field:not([readonly])').forEach(validateField)
+    if (!form.reportValidity()) return
     locked.current = true
     setBusy(true)
     setWarning('')
@@ -143,11 +164,18 @@ function Flow({ lines, user, confirm }) {
         </nav>
       </header>
       {step !== 3 && rows.length > 0 && <OrderSummary rows={rows} />}
-      <form onSubmit={next} noValidate>
+      <form ref={formRef} tabIndex={-1} aria-label={steps[step]} onSubmit={next} noValidate autoComplete="off" aria-busy={busy}
+        onBlur={event => {
+          if (event.target.matches('input.preview-field:not([readonly])')) validateField(event.target)
+        }}
+        onInput={event => {
+          if (event.target.getAttribute('aria-invalid') === 'true') validateField(event.target)
+        }}>
         {!!rows.length && <>
-          {step === 1 && <Information user={user} />}
-          {step === 2 && <Shipping user={user} change={() => go(1)} />}
-          {step === 3 && <Payment user={user} />}
+          {step === 1 && <Information address={address} update={setAddress} />}
+          {step === 2 && <Shipping address={address} change={() => go(1)} />}
+          {step === 3 && <Payment address={address} billing={billing} update={setBilling}
+            same={same} setSame={setSame} />}
         </>}
         {warning && <p role="alert">{warning}</p>}
         {busy && <p role="status">Checking demo checkout…</p>}

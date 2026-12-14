@@ -184,7 +184,14 @@
 .product-info span {
   white-space: nowrap;
   overflow: hidden;
+  min-width: 0;
   text-overflow: ellipsis;
+}
+
+.product-card a:is(:hover, :focus-visible, :active) .product-info span {
+  overflow-x: auto;
+  scrollbar-width: none;
+  text-overflow: clip;
 }
 
 .product-card h3 {

@@ -29,8 +29,8 @@ export function DayCards({ current }) {
             <span className="product-next">Next</span>
             <h3>{day}</h3>
           </Link>
-          <button className="look-cart" disabled>Add To Cart</button>
-          <button className="save-link" disabled aria-label={day + ' wishlist'} />
+          <button className="look-cart" disabled title="No active bundle. Open the day to choose individual products.">Add To Cart</button>
+          <button className="save-link" disabled title="Open the day to save individual products." aria-label={day + ' wishlist'} />
         </article>
       ))}
     </CardRow>

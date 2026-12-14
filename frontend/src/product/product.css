@@ -24,12 +24,12 @@
 .product-page nav {
   display: flex;
   align-items: center;
-  height: 40px;
+  min-height: 40px;
   margin: 32px 0 48px;
   font-size: 18px;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
-.product-page nav > * { padding-inline: 16px; overflow: hidden; text-overflow: ellipsis; }
+.product-page nav > * { padding-inline: 16px; min-width: 0; }
 .product-page nav a { color: var(--primary); flex-shrink: 0; }
 .product-page nav a:hover { color: var(--primary-900); }
 .product-layout {

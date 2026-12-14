@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { changeFilter, productQuery } from '../src/shop/filters.js'
 import { menus, destination } from '../src/layout/menus.js'
-import cart, { addToCart, limitFor } from '../src/store/cartSlice.js'
+import cart, { addToCart, limitFor, updateQuantity, removeFromCart } from '../src/store/cartSlice.js'
 
 test('multi-select values, search and collection scope survive filtering', () => {
   let params = new URLSearchParams()
@@ -51,6 +51,13 @@ test('real catalog, scoped prices, variant links and shared stock', async () => 
   assert.equal(lines[0].quantity, 2)
   assert.equal(limitFor(lines, { productId: product._id, size: product.sizes[1] }, product),
     Math.min(100, product.stockQuantity - 2))
+  const lineItem = lines[0]
+  for (const quantity of [0, -1, 1.5, product.stockQuantity + 1]) {
+    assert.equal(cart(lines, updateQuantity({ line: lineItem, product, quantity })), lines)
+  }
+  assert.equal(limitFor(lines, { ...lineItem, size: null }, product), 0)
+  assert.deepEqual(cart(lines, removeFromCart(lineItem)), [])
+
   for (const scope of new Set(all.flatMap(item => item.collections))) {
     const result = await products(productQuery(new URLSearchParams('sort=price_asc'), scope))
     const expected = all.filter(item => item.collections.includes(scope))
