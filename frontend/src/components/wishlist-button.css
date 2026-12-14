@@ -1,0 +1,22 @@
+.product-card .wish-action.save-link {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  min-height: 24px;
+  cursor: pointer;
+  background: transparent;
+}
+.wish-action::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  flex: none;
+  background: url('/ui/heart.svg') center no-repeat;
+}
+.wish-action[aria-pressed=true]::before, .wishlist[aria-current=page] img {
+  filter: brightness(0);
+}
+.wish-action:hover::before { opacity: .74; }
+.wish-action:active::before { opacity: .55; }
+.wish-action:focus-visible { outline: 2px solid var(--primary-600); }

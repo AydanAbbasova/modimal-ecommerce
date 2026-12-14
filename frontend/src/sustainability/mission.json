@@ -1,0 +1,71 @@
+{
+  "banner": "banner",
+  "slogan": "Elegance in simplicity, Earth’s harmony",
+  "heading": "Sustainability at modimal",
+  "intro": "At Modimal, sustainability is at the heart of everything we do. Our brand identity, characterized by its simplicity and elegance, is a reflection of our commitment to a more sustainable future.",
+  "title": "Our Mission, The Modimal six:",
+  "values": [
+    {
+      "title": "Minimalism",
+      "body": "we believe less is more. Our thoughtfully design pieces embrace minimalism ensuring that garment becomes a versatile and timeless addition to your wardrobe. by choosing quality over quantity, we encourage conscious consumption."
+    },
+    {
+      "title": "Ethical",
+      "body": "Every stitch tells a story. Our garments are meticulously crafted by skilled artisans who share our values of ethical and fair labor practices. This dedication to craftsmanship not only ensures exceptional quality but also supports a network of talented individuals."
+    },
+    {
+      "title": "Eco - Freindly Materials",
+      "body": "We are dedicated to reducing our environmental impact. Our clothing is made using sustainable materials, carefully sourced to minimize harm to the planet. From organic fabrics to innovative recycled materials, we aim to leave a lighter footprint."
+    },
+    {
+      "title": "Circular",
+      "body": "Embracing the circular economy, we design with longevity in mind. Our pieces are intended to be treasured for years, encouraging a shift away from disposable fashion. When you invest in our clothing, you're investing in a more sustainable future."
+    },
+    {
+      "title": "Transparency",
+      "body": "We value openness and transparency. We're on a journey to continuously improve our practices, and we're committed to sharing our progress with you. From sourcing to production, we want you to know the story behind each piece you wear. we are updating all  information very six months."
+    },
+    {
+      "title": "Community And Empowerment",
+      "body": "Our brand is a part of a community that shares a vision for a better world. Through collaborations and initiatives, we aim to inspire and empower individuals to make conscious choices and contribute to positive change."
+    }
+  ],
+  "guide": "Guided by our core missions, we intertwine sustainability into every thread of our brand, from thoughtfully sourced materials and innovative manufacturing process to nurturing product longevity and embracing eco-friendly packaging – all harmonizing to create a more meaningful and responsible approach to fashion.",
+  "cards": [
+    {
+      "title": "Processing",
+      "id": "processing",
+      "image": "processing"
+    },
+    {
+      "title": "Materials",
+      "id": "materials",
+      "image": "materials"
+    },
+    {
+      "title": "Packaging",
+      "id": "packaging",
+      "image": "packaging"
+    },
+    {
+      "title": "Product Caring",
+      "id": "product-care",
+      "image": "product-care"
+    }
+  ],
+  "care": "care-label",
+  "quote": "\"With every step, our quest for sustainability is fortified by our trusted suppliers, united in our shared dedication to ethical craftsmanship and a more conscious future.\"",
+  "people": "People Beyond Us",
+  "photos": [
+    "people-1",
+    "people-2",
+    "people-3",
+    "people-4",
+    "people-5",
+    "people-6",
+    "people-7"
+  ],
+  "award": "award",
+  "suppliers": "Our Suppliers",
+  "closing": "With Modimal, you're not just wearing fashion – you're making a statement. A statement that elegance and sustainability can coexist, shaping a more responsible and beautiful future for us all."
+}

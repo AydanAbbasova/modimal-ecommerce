@@ -1,0 +1,149 @@
+.impact {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 32px 0 48px;
+  text-transform: capitalize;
+  font-size: 20px;
+  line-height: 36px;
+}
+.impact :is(h1,h2,h3,p) { margin: 0; }
+.impact h1 { font-size: 32px; line-height: 45px; font-weight: 600; margin-bottom: 32px; }
+.impact h2 { font-size: 24px; line-height: 34px; }
+.impact h3 { font-size: 20px; line-height: 28px; margin-bottom: 16px; }
+.impact a { text-decoration: none; color: inherit; }
+.impact nav { display: flex; align-items: center; gap: 24px; height: 40px; margin-bottom: -16px; font-size: 16px; }
+.impact nav a:first-child { color: var(--primary); }
+.impact nav a:hover, .impact summary:hover, .fabrics button:hover { color: var(--primary-700); }
+.impact nav a:active, .impact summary:active, .fabrics button:active { color: var(--primary-800); }
+.impact :focus-visible { outline: 2px solid var(--primary-600); outline-offset: 2px; }
+.impact img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mission-banner {
+  position: relative;
+  margin-inline: min(-20px,612px - 50vw);
+  aspect-ratio: 1440/600;
+  margin-bottom: -16px;
+}
+.mission-banner img { position: absolute; inset: 0; }
+.mission-banner strong {
+  position: absolute;
+  inset: auto 0 11%;
+  text-align: center;
+  font-size: clamp(22px,2.78vw,40px);
+  line-height: 1.4;
+  color: white;
+}
+.mission-values { display: grid; grid-template-columns: repeat(2,40.52%); grid-template-rows: auto repeat(3,auto); grid-auto-flow: column; justify-content: space-between; row-gap: 48px; }
+.mission-values h2 { grid-column: 1/-1; margin-bottom: -16px; }
+.mission-values article, .fabrics article { font-size: 18px; line-height: 32px; }
+.mission-topics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 24px; align-items: center; }
+.topic-photo { display: block; position: relative; aspect-ratio: 600/533; margin-bottom: 16px; }
+.mission-topics :nth-child(2) > .topic-photo, #packaging .topic-photo { aspect-ratio: 600/852; }
+.topic-photo .care-label { position: absolute; width: 38.67%; height: 28.33%; top: 62.1%; left: 48%; }
+#packaging .topic-photo { container-type: inline-size; }
+.topic-photo :is(.tag-small,.tag-large) {
+  position: absolute;
+  left: 44.87%;
+  top: 48.93%;
+  transform-origin: top left;
+  transform: rotate(-5.5deg);
+  font: bold 2cqw/.9 'League Spartan Variable',sans-serif;
+  letter-spacing: .1em;
+  text-transform: none;
+  text-align: center;
+}
+.topic-photo .tag-large { top: 72.5%; left: 42.56%; font-size: 4cqw; transform: rotate(-7.2deg); }
+.topic-photo span img { display: inline; width: .31em; height: .31em; }
+.topic-photo small { display: block; font-size: 31.25%; font-weight: 400; letter-spacing: .1em; }
+.topic-label { display: grid; place-items: center; height: 48px; color: white; background: var(--primary-600); font-size: 16px; }
+.mission-topics a:hover .topic-label { background: var(--primary-700); }
+.mission-topics a:active .topic-label { background: var(--primary-800); }
+.people-grid {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(12,minmax(0,1fr));
+  grid-template-rows: 44.18% 51.46%;
+  gap: 4.36% 1.961%;
+  aspect-ratio: 1224/550;
+  margin: 24px 0;
+}
+.people-grid img { grid-column: span 3; min-height: 0; }
+.people-grid img:nth-child(3) { grid-column: span 6; }
+.people-grid img:nth-child(4) { grid-column: span 5; }
+.people-grid img:is(:nth-child(5),:nth-child(6)) { grid-column: span 2; }
+.people-grid .award { position: absolute; left: 76.8%; bottom: 1%; width: 5.52%; height: 3.32%; }
+#our-suppliers .topic-label { max-width: 600px; margin: auto; }
+.materials-intro p, .fabrics p { white-space: pre-line; }
+.materials-intro p { min-height: 219px; align-content: end; }
+.fabrics + p { min-height: 179px; align-content: end; }
+#our-suppliers + p { margin-top: -9px; }
+.fabrics { display: grid; gap: 24px; }
+.fabrics article {
+  display: grid;
+  grid-template-columns: 40.523% 1fr;
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: 24px;
+}
+.fabrics article:is(:first-child,:last-child) { grid-template-columns: 32.026% 1fr; }
+.fabrics article:nth-child(even) { grid-template-columns: 1fr 40.523%; }
+.fabrics h2 { grid-row: 2; margin-bottom: 16px; }
+.fabrics p { grid-row: 3; }
+.fabrics article > svg { grid-area: 1/1/5/2; width: 100%; align-self: center; isolation: isolate; }
+.fabrics article:nth-child(even) > svg { grid-column: 2; }
+.fabrics svg g { mix-blend-mode: multiply; }
+@media (min-width:1101px) {
+  .fabrics article:nth-child(4) p { font-size: 17.406px; line-height: 31px; }
+}
+@media (min-width:761px) and (max-width:1100px) {
+  .impact { font-size: 17px; line-height: 1.7; gap: 36px; }
+  .mission-values { grid-template-columns: repeat(2,47%); row-gap: 32px; }
+  .mission-values article, .fabrics article { font-size: 16px; line-height: 1.65; }
+}
+@media (max-width:760px) {
+  .impact { font-size: 14px; line-height: 20px; gap: 24px; padding: 24px 0; }
+  .impact nav { padding: 0 8px; gap: min(4.45vw,16px); font-size: 12px; margin-bottom: -8px; align-items: start; line-height: 25px; }
+  .impact h1, .impact h2 { font-size: 14px; line-height: 20px; font-weight: 600; margin-bottom: 8px; }
+  .mission-banner { aspect-ratio: 360/155; margin-bottom: 0; }
+  .mission-banner strong { font-size: clamp(12px,3.89vw,18px); font-weight: 600; line-height: 20px; }
+  .mission-values { display: block; }
+  .mission-values details { width: calc(100% - 8px); border-bottom: 1px solid var(--gray-400); font-size: 12px; line-height: 17px; }
+  .mission-values details + details { margin-top: 8px; }
+  .mission-values summary { display: flex; align-items: center; justify-content: space-between; height: 55px; padding: 0 8px; font-weight: 600; cursor: pointer; }
+  .mission-values summary::-webkit-details-marker { display: none; }
+  .mission-values summary::after { content: ''; flex: 0 0 16px; height: 16px; background: currentColor; mask: url(/ui/expand.svg) center/11px no-repeat; }
+  .mission-values details[open] { width: 100%; padding: 16px 8px; border: 0; }
+  .mission-values details[open] summary { height: auto; color: var(--primary); padding: 0; margin-bottom: 8px; }
+  .mission-values details[open] summary::after { mask-image: url(/ui/collapse.svg); }
+  .mission-topics { gap: 16px; align-items: start; }
+  .mission-topics .topic-photo, .mission-topics :nth-child(2) > .topic-photo, #packaging .topic-photo { aspect-ratio: 152/288; }
+  #packaging .topic-photo { width: 99.342%; aspect-ratio: 151/288; }
+  #product-care .topic-photo { aspect-ratio: 152/293; margin-bottom: 11px; }
+  .topic-photo .care-label { width: 55.92%; height: 18.77%; left: 38.16%; top: 77.47%; }
+  .topic-photo .tag-large { top: 71.31%; left: 41.07%; font-size: 4.5cqw; transform: rotate(-8.9deg); }
+  .topic-photo .tag-small { top: 49.29%; left: 44.27%; font-size: 2.25cqw; transform: rotate(-10.3deg); }
+  .mission-topics + p, #our-suppliers + p { margin: 0 0 0 1px; }
+  .mission-values + p { padding-right: 1px; }
+  .topic-label { height: 40px; font-size: 14px; }
+  .people-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    grid-template-rows: 155fr 135fr 181fr 130fr;
+    gap: 2.465% 5%;
+    aspect-ratio: 320/649;
+    margin: 16px 0;
+  }
+  .people-grid img { grid-column: span 2; }
+  .people-grid img:is(:nth-child(3),:nth-child(4)) { grid-column: span 4; }
+  .people-grid img:is(:nth-child(5),:nth-child(6)) { grid-column: span 1; }
+  .people-grid .award { left: 54%; bottom: .46%; width: 10.3%; height: 2%; }
+  .fabrics { gap: 8px; }
+  .fabrics article { display: block; }
+  .fabrics h2 { font-size: 12px; line-height: 17px; }
+  .fabrics article > svg { display: block; }
+  .fabrics p { font-size: 12px; line-height: 17px; margin: 28px 16px 8px; }
+  .fabrics p.short { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; margin-bottom: 16px; overflow: hidden; }
+  .fabrics button { display: block; width: 112px; height: 40px; margin: 0 auto 24px; border: 0; background: transparent; color: var(--primary-600); font-size: 14px; cursor: pointer; }
+  .fabrics button[aria-expanded=true] { color: var(--gray-800); }
+  .materials-intro p, .fabrics + p { min-height: 0; }
+  .fabrics + p { margin-top: 2px; }
+  .fabrics + p + p { margin: -8px 0 0 3px; }
+}

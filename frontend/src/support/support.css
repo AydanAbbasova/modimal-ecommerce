@@ -1,0 +1,129 @@
+.support {
+  padding: 32px 0 48px;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+.support :is(h1,h2,h3,p) { margin: 0; }
+.support a { color: inherit; text-decoration: none; }
+.support button { border: 0; cursor: pointer; padding: 0; background: transparent; text-transform: inherit; }
+.support img { display: block; width: 24px; height: 24px; }
+.support :focus-visible { outline: 2px solid var(--primary-600); outline-offset: 2px; }
+.support nav { display: flex; gap: 24px; align-items: center; height: 40px; margin-bottom: 32px; }
+.support nav a, .faqs p a { color: var(--primary); }
+.support nav a:hover, .faqs p a:hover { color: var(--primary-700); text-decoration: underline; }
+.support h1 { font-weight: 600; font-size: 32px; line-height: 45px; margin-bottom: 24px; }
+.support.faqs nav { margin-bottom: 24px; }
+.faqs > :is(h1,.support-row), .contact-form { max-width: 1016px; margin-inline: auto; }
+.faqs h1 { margin-bottom: 16px; }
+.support-row h2 { font-size: 20px; line-height: 28px; }
+.support-row button[aria-expanded], .write-opener {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  text-align: left;
+}
+.support-row button[aria-expanded] { min-height: 76px; padding: 12px 24px; }
+.support-row button[aria-expanded]::after {
+  content: '';
+  margin-left: auto;
+  flex: 0 0 24px;
+  height: 24px;
+  mask: url(/ui/expand.svg) center/14px no-repeat;
+  background: currentColor;
+}
+.support-row button[aria-expanded=true] { color: var(--primary); }
+.support-row button[aria-expanded=true]::after { mask-image: url(/ui/collapse.svg); }
+.support-row button[aria-expanded]:hover { color: var(--primary-700); }
+.support-row button[aria-expanded]:active { color: var(--primary-900); }
+.faqs .support-row { box-shadow: inset 0 -1px var(--gray-400); }
+.faqs p { padding: 0 24px 24px; white-space: pre-line; line-height: 29px; }
+.faqs p a { text-transform: none; }
+
+.support .contact-intro {
+  padding: 8px 16px;
+  background: var(--primary-25);
+  white-space: pre-line;
+  line-height: 29px;
+  margin-bottom: 32px;
+}
+.contact-form h2 { display: flex; align-items: center; gap: 8px; font-size: 24px; line-height: 34px; margin-bottom: 32px; }
+.contact-form h3 { font-size: 20px; line-height: 28px; margin-bottom: 16px; }
+.contact-form div + div { margin-top: 16px; }
+.contact-form :is(input:not([type=checkbox]),textarea) {
+  display: block;
+  height: 40px;
+  width: 100%;
+  border: 1px solid var(--gray-700);
+  border-radius: 0;
+  font-size: 12px;
+  line-height: 22px;
+  padding: 8px 16px;
+  background: white;
+}
+.contact-form textarea { resize: vertical; min-height: 40px; }
+.contact-form :is(input,textarea)::placeholder { color: var(--gray-700); opacity: 1; }
+.contact-form :is(input,textarea):hover { border-color: var(--primary-700); }
+.contact-form label { display: flex; gap: 8px; margin-top: 12px; font-size: 14px; line-height: 25px; cursor: pointer; }
+.contact-form input[type=checkbox] { margin: 4px 0 0; flex: 0 0 16px; height: 16px; accent-color: var(--primary-600); }
+.contact-form button, .contact-methods :is(a,button:disabled) {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  font-size: 14px;
+}
+.contact-form button { margin: 16px 0 0 auto; background: var(--primary-600); color: white; width: 288px; }
+.contact-form button:hover { background: var(--primary-700); }
+.contact-form button:active { background: var(--primary-800); }
+.contact-form :is(input,textarea)[aria-invalid=true] { border-color: var(--error); }
+.contact-form small, .contact-form [role=status] { display: block; color: var(--error); font-size: 12px; text-transform: none; }
+.contact-form [role=status] { margin-top: 8px; text-align: right; }
+.contact-methods { margin-top: 88px; display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.contact-methods section { background: var(--primary-25); text-align: center; padding: 16px; }
+.contact-methods img { margin-inline: auto; }
+.contact-methods h2 { margin: 12px 0; font-size: 16px; line-height: 22px; }
+.contact-methods p { font-size: 12px; line-height: 22px; margin-bottom: 12px; }
+.contact-methods :is(a,button:disabled) { color: var(--primary-600); border: 1px solid currentColor; width: 100%; }
+.contact-methods button:disabled { cursor: not-allowed; }
+.contact-methods a:hover { background: var(--primary-50); }
+.contact-methods a:active { background: var(--primary-100); }
+
+@media (min-width: 1051px) {
+  main:has(.support.contact) + .site-footer .shell { min-height: 404px; }
+}
+@media (max-width: 760px) {
+  .support { padding: 24px 0; }
+  .support nav, .support.faqs nav { padding-inline: 8px; align-items: start; line-height: 25px; gap: 16px; font-size: 12px; margin-bottom: 16px; }
+  .support h1 { font-size: 24px; line-height: 34px; font-weight: 700; margin-bottom: 12px; }
+  .faqs h1 { margin-bottom: 9px; }
+  .support-row h2 { font-size: 12px; line-height: 17px; font-weight: 600; }
+  .support-row button[aria-expanded], .write-opener { min-height: 56px; padding: 8px; }
+  .support-row button[aria-expanded]::after { flex-basis: 16px; height: 16px; mask-size: 11px; }
+  .faqs .support-row { width: calc(100% - 8px); margin-inline: 0; }
+  .faqs .support-row:has([aria-expanded=true]) { width: 100%; box-shadow: none; }
+  .faqs button[aria-expanded=true] { min-height: 0; padding: 16px 8px 8px; }
+  .faqs p { padding: 0 8px 16px; font-size: 12px; line-height: 17px; }
+  .support .contact-intro { font-size: 14px; line-height: 25.4px; padding-block: 9px; }
+  .support .write-opener { gap: 4px; font-weight: 600; font-size: 14px; padding: 8px; }
+  .write-opener img:last-child { margin-left: auto; }
+  .write-opener:hover { background: var(--cream); }
+  .write-opener:active { background: var(--gray-300); }
+  .contact-methods { display: block; margin-top: 0; }
+  .contact-methods section { padding: 0; background: var(--primary-50); }
+  .contact-methods section:has([aria-expanded=true]) { background: var(--primary-25); }
+  .contact-methods h2 { font-size: 14px; line-height: 20px; margin: 0; }
+  .contact-methods button[aria-expanded] { gap: 4px; }
+  .contact-methods button[aria-expanded]::after { flex-basis: 24px; mask-size: 14px; }
+  .contact-methods img { margin: 0; }
+  .contact-methods .support-row > div { padding: 12px 8px 18px; }
+  .contact-methods p { font-size: 14px; line-height: 20px; margin-bottom: 8px; }
+  body:has(.write-sheet[open]) { overflow: hidden; }
+  .write-sheet { inset: auto 0 0; margin: 0 auto; width: 100%; max-width: none; max-height: 100dvh; padding: 32px 20px 40px; color: inherit; border: 0; }
+  .write-sheet::backdrop { background: rgb(0 0 0 / 48%); }
+  .dismiss-write { position: absolute; right: 20px; top: 32px; }
+  .contact-form h2 { margin-bottom: 24px; font-size: 14px; line-height: 20px; font-weight: 600; }
+  .contact-form div + div { margin-top: 4px; }
+  .contact-form label { min-height: 28px; margin-top: 4px; font-size: 10px; line-height: 14px; }
+  .contact-form input[type=checkbox] { margin-top: 0; }
+  .contact-form button { width: 100%; margin-top: 32px; }
+}

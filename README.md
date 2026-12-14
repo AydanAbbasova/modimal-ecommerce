@@ -1,0 +1,126 @@
+# Modimal E-commerce
+
+## Project Overview
+
+Modimal is a responsive clothing storefront built from the Modimal Figma community design. The React client uses the educational REST backend provided by the instructor, [Eljan Badalov](https://github.com/EljanBadalov/Modimal).
+
+## Project Objectives
+
+Translate desktop and mobile layouts into reusable React components, browse a real product catalog, and demonstrate a shopping flow without placing live orders.
+
+## Main Features
+
+- Explore collections, Plus Size, Modiweek looks and search results.
+- Combine URL-based filters, sort by price and load more products.
+- Inspect galleries, colors, sizes and availability. Save favorites and manage bag quantities.
+- Navigate account screens and preview checkout. Read sustainability information and FAQs.
+
+## Technologies Used
+
+React 19, Vite, JavaScript, React Router DOM, Redux Toolkit, React Redux, Axios and CSS. The supplied API uses Node.js, Express and MongoDB.
+
+## Project Architecture
+
+The router composes pages inside a shared layout. Feature components call services in `src/api`. Redux manages shared account, wishlist and bag state. Catalog filters live in the URL. The browser talks to the API, which owns database access.
+
+## Folder Structure
+
+```text
+backend/                  Instructor API, documentation and product assets
+frontend/
+  public/                 Icons and logos
+  src/
+    api/                  HTTP client and service functions
+    components/ layout/   Shared UI and navigation
+    data/ styles/         Image URLs and design rules
+    home/ shop/ product/  Catalog screens
+    auth/ cart/ checkout/ wishlist/
+    modiweek/ sustainability/ support/
+    store/                Redux state
+    router.jsx            Routes
+  tests/                  Node regression tests
+```
+
+## Installation and Setup
+
+Use Git, npm and **Node.js 24.24.0** for the tested setup. The backend declares `^22.22.2 || ^24.15.0 || >=26.0.0`. Use an authorized MongoDB database with the instructor's catalog. Dependencies and local runtimes are excluded from Git.
+
+```sh
+git clone https://github.com/AydanAbbasova/modimal-ecommerce.git
+cd modimal-ecommerce
+node -v
+npm ci --prefix backend
+npm ci --prefix frontend
+```
+
+## Environment Variables
+
+On a fresh clone, copy [backend/.env.example](backend/.env.example) to `backend/.env`. Keep any existing configuration. Obtain the database settings privately from the instructor. No seed or reset is required for the populated database.
+
+| Variable | Purpose |
+| --- | --- |
+| MONGO_URI | Authorized MongoDB connection, backend only |
+| JWT_SECRET | Private signing secret of at least 32 characters |
+| JWT_EXPIRES_IN | Token lifetime, e.g. 7d |
+| PORT | API port, default 5000 |
+| CLIENT_URL | Browser origin, http://localhost:5173 |
+| VITE_API_URL | Optional public client setting, http://localhost:5000/api |
+
+The default API URL works without a frontend environment file. To override it, copy [frontend/.env.example](frontend/.env.example) to `frontend/.env` and restart Vite. Every VITE_ value is public. Never put credentials there or commit local environment files.
+
+## Running Backend
+
+From the repository root in terminal 1, run
+
+```sh
+cd backend
+npm start
+```
+
+Check [health](http://localhost:5000/api/health) and [database readiness](http://localhost:5000/api/ready). If readiness returns 503, verify database access and network availability before retrying.
+
+## Running Frontend
+
+From the repository root in terminal 2, run
+
+```sh
+cd frontend
+npm run dev
+```
+
+Open [the storefront](http://localhost:5173). Vite requires port 5173 to be available.
+
+## API Documentation
+
+See the [student guide](backend/STUDENT_API_GUIDE_AZ.md) and [local Swagger UI](http://localhost:5000/api/docs/). Read-only examples include [products](http://localhost:5000/api/products) and [filters](http://localhost:5000/api/products/filters).
+
+## Static and Dynamic Images
+
+Static editorial images use HTTPS Cloudinary URLs in [images.js](frontend/src/data/images.js). The API returns product image paths, which the client resolves against the API URL. Keep the instructor's backend image assets available. Logos and SVG icons remain local pending confirmation of the URL requirement for vectors.
+
+## Responsive Design
+
+CSS layouts adapt across desktop, tablet and mobile. Review widths are 1440, 1280, 1024, 768, 390, 360 and 320 px. Seven reference exports were available for pixel comparisons. Remaining layouts rely on Figma layer data. Live product text and font availability affect wrapping.
+
+## Testing
+
+With the API running, open a third terminal at the repository root.
+
+```sh
+cd frontend
+npm test
+npm run build
+```
+
+Tests cover filters, navigation, catalog consistency, variants and stock. The integration test expects the populated teaching catalog. The build emits `frontend/dist`.
+
+## Known Limitations
+
+- Checkout is a preview. Live submission and payment remain disabled. Authentication and checkout regression tests used isolated mocks.
+- Social login, email verification, contact delivery and newsletter subscription are unavailable in this client. Contact fields support local validation.
+- Fabric filtering and bundle actions depend on available API data. Some menu destinations show availability notices.
+- Short service interruptions can cause HTTP 503. Local favorites and bag state are browser-specific.
+
+## Author
+
+Frontend and project integration by [Aydan Abbasova](https://github.com/AydanAbbasova).

@@ -1,0 +1,77 @@
+.week-page {
+  --gap: 24px;
+  margin-bottom: 48px;
+}
+
+.week-page nav {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  margin: 32px 0 40px;
+  font-size: 18px;
+}
+
+.week-page a { color: inherit; text-decoration: none; }
+.week-page nav a { padding-inline: 16px; }
+.week-page nav a:first-child { color: var(--primary); }
+.week-page nav a:hover { color: var(--primary-700); }
+.week-page nav a:active { color: var(--primary-900); }
+.week-page nav a:focus-visible { outline: 2px solid var(--primary-600); }
+.week-page .save-link { padding: 0; border: 0; cursor: not-allowed; }
+.week-page h1 { font-size: 32px; font-weight: 600; line-height: 45px; margin: 0 0 24px; }
+
+.day-look {
+  display: grid;
+  grid-template-columns: 40.523% 48.856%;
+  column-gap: 10.457%;
+  align-items: start;
+}
+
+.day-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 496 / 746;
+  object-fit: cover;
+}
+
+.look-products { min-width: 0; margin-top: min(65px, 4.52vw); }
+.look-products h2 { margin: 0; font-size: 20px; line-height: 28px; }
+.look-products p { margin: 0; line-height: 29px; }
+.look-products .card-row {
+  margin-top: 24px;
+  grid-auto-columns: calc((100% - var(--gap)) / 2);
+}
+.look-products .product-photo { aspect-ratio: 287 / 293; }
+.look-products img { width: 100%; height: 100%; object-fit: cover; }
+.look-products h3 { margin-bottom: 0; }
+.look-products .swatches { padding-bottom: 5.5px; }
+.look-products .new-badge { display: none; }
+.week-page .modiweek { margin-top: 32px; }
+.week-page .modiweek [aria-current] h3 { color: var(--primary-600); }
+.week-page .modiweek a:active img { opacity: .85; }
+
+@media (min-width: 1051px) {
+  .week-page .modiweek h3 { padding-bottom: 6px; }
+}
+
+@media (max-width: 900px) {
+  .week-page { --gap: 16px; }
+  .day-look { grid-template-columns: 38% 58%; column-gap: 4%; }
+  .look-products { margin-top: 0; }
+}
+
+@media (max-width: 700px) {
+  .week-page { margin-bottom: 24px; }
+  .week-page nav { margin: 24px 0 34px; font-size: 12px; }
+  .week-page nav a { padding-inline: 8px; }
+  .week-page h1 { margin-bottom: 6px; font-size: 24px; line-height: 34px; font-weight: 700; }
+  .day-look { display: block; }
+  .day-photo { width: calc(100% + 40px); max-width: none; margin-inline: -20px; aspect-ratio: 3 / 4; }
+  .look-products { margin-top: 24px; }
+  .look-products p { font-size: 14px; line-height: 20px; }
+  .look-products .card-row { margin-top: 16px; }
+  .look-products .product-photo { aspect-ratio: 152 / 213; }
+  .look-products .new-badge { display: block; top: 8px; left: 8px; width: 48px; line-height: 24px; font-size: 12px; }
+  .look-products .swatches { padding-bottom: 16px; }
+  .week-page .modiweek { margin-top: 48px; }
+}

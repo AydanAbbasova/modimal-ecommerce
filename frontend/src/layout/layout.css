@@ -1,0 +1,34 @@
+.shell {
+  width: min(1224px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.site-header a, .site-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header button {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.site-header img, .site-footer img {
+  display: block;
+}
+
+.route-notice {
+  padding-block: 64px;
+  text-align: center;
+}
+
+.route-notice h1 {
+  font-size: 24px;
+  margin: 0 0 16px;
+}
+
+.route-notice a {
+  color: var(--primary-600);
+}

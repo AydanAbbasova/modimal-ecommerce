@@ -1,0 +1,261 @@
+.site-header {
+  position: relative;
+  z-index: 1;
+  color: var(--gray-800);
+  background: white;
+}
+
+.shipping {
+  background: var(--primary-600);
+  color: white;
+  text-align: center;
+  font-size: 12px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: .8px;
+}
+
+.toolbar, .desktop-nav, .dropdown .shell, .previews, .account-links {
+  display: flex;
+}
+
+.toolbar {
+  height: 80px;
+  align-items: center;
+  gap: 24px;
+  padding-right: 8px;
+}
+
+.brand {
+  width: 184px;
+  text-align: center;
+  font: 10px/1 'League Spartan Variable', sans-serif;
+  letter-spacing: 1px;
+}
+
+.brand strong {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  font-size: 32px;
+  letter-spacing: 3.2px;
+}
+
+.desktop-nav {
+  margin-inline: auto;
+  padding-right: 8px;
+  height: 100%;
+  font-size: 18px;
+}
+
+.desktop-nav > div > :first-child {
+  display: grid;
+  place-items: center;
+  width: clamp(110px, 10.5vw, 128px);
+  height: 100%;
+}
+
+.desktop-nav > div:last-child > button {
+  width: clamp(134px, 10.5vw + 24px, 152px);
+}
+
+.desktop-nav [aria-expanded=true], .desktop-nav a:hover, .desktop-nav button:focus-visible {
+  color: var(--black);
+}
+
+.desktop-nav > div > :is(button, a):active {
+  color: var(--primary-600);
+}
+
+.toolbar > a:not(.brand):is(:hover, :focus-visible) {
+  background: var(--gray-200);
+}
+
+.toolbar > a:not(.brand):active, .toggle:active {
+  background: var(--gray-300);
+}
+
+.dropdown {
+  position: absolute;
+  inset: 100% 0 auto;
+  background: white;
+  padding: 32px 0 0;
+  min-height: 550px;
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+}
+
+.site-header:has(.dropdown)::before {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: calc(100dvh - 110px);
+  background: rgb(0 0 0 / 48%);
+  backdrop-filter: blur(7.5px);
+  pointer-events: none;
+}
+
+.dropdown section {
+  width: 17%;
+  padding-right: 8px;
+}
+
+.dropdown section a {
+  display: block;
+  margin-bottom: 8px;
+  line-height: 32px;
+}
+
+.dropdown section a:first-child {
+  color: var(--black);
+  margin-bottom: 24px;
+}
+
+.previews {
+  margin-left: auto;
+  gap: 24px;
+  font-size: 16px;
+  color: var(--black);
+}
+
+.previews a {
+  width: min(16vw, 208px);
+}
+
+.previews.collection a {
+  width: min(22vw, 288px);
+}
+
+.previews img {
+  width: 100%;
+  object-fit: cover;
+  height: 420px;
+  margin-bottom: 12px;
+}
+
+.previews.sustainability a {
+  width: min(32vw, 392px);
+}
+
+.previews.sustainability img {
+  height: 438px;
+}
+
+@media (max-height: 660px) {
+  .dropdown {
+    min-height: 0;
+  }
+}
+
+.toggle, .mobile-nav {
+  display: none;
+}
+
+@media (max-width: 1050px) {
+  .desktop-nav, .account {
+    display: none;
+  }
+
+  .shipping {
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 16px;
+    letter-spacing: 0;
+  }
+
+  .toolbar {
+    height: 48px;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .toggle {
+    display: block;
+  }
+
+  .brand {
+    position: absolute;
+    left: 50%;
+    transform: translate(calc(-50% + 1px), 1px);
+    width: 138px;
+    font-size: 7.5px;
+    letter-spacing: .75px;
+    line-height: 1.4;
+  }
+
+  .brand strong {
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: 2.4px;
+  }
+
+  .wishlist {
+    margin-left: auto;
+  }
+
+  .mobile-nav {
+    display: block;
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    padding: 58px 20px 56px;
+    background: white;
+    color: var(--black);
+    font-size: 14px;
+    line-height: 24px;
+    max-height: calc(100dvh - 64px);
+    overflow: auto;
+  }
+
+  .mobile-nav details {
+    border-bottom: 1px solid;
+  }
+
+  .mobile-nav details + details {
+    margin-top: 32px;
+  }
+
+  .mobile-nav summary {
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .mobile-nav summary::after {
+    content: '';
+    width: 24px;
+    background: url(/ui/down.svg) center no-repeat;
+  }
+
+  .mobile-nav [open] summary::after {
+    background-image: url(/ui/up.svg);
+  }
+
+  .mobile-nav details a {
+    display: block;
+    padding: 12px 0 12px 35px;
+    color: var(--gray-800);
+  }
+
+  .mobile-nav details a:first-of-type {
+    margin-top: 23px;
+  }
+
+  .account-links {
+    margin-top: 85px;
+    border-top: 1px solid var(--gray-400);
+    padding-top: 14px;
+    gap: 16px;
+    color: var(--primary-600);
+  }
+
+  .account-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1;
+    height: 40px;
+    border: 1px solid;
+  }
+}

@@ -1,0 +1,152 @@
+.auth-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-block: 32px 48px;
+}
+.auth-page.login { margin-top: 31px; }
+.auth-photo { width: 100%; height: 837px; object-fit: cover; }
+.auth-page form {
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+  width: min(392px, 100%);
+  text-align: center;
+  padding-top: 121px;
+}
+.auth-page h1, .customer-profile h1 { margin: 0 0 32px; font-size: 32px; line-height: 49px; font-weight: 600; }
+.login form { padding-top: 126px; }
+.login h1 { line-height: 45px; margin-bottom: 40px; }
+.auth-page fieldset {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.auth-page input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding-inline: 15px;
+  border: 1px solid var(--gray-700);
+  border-radius: 0;
+  font-size: 12px;
+}
+.auth-page input::placeholder { color: var(--gray-700); }
+.auth-page input:hover { border-color: var(--black); }
+.auth-page input:focus { outline: 1px solid var(--primary); border-color: var(--primary); }
+.auth-page input[aria-invalid=true] { border-color: var(--error); }
+.auth-page [role=alert], .auth-page [role=status] {
+  color: var(--error);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: left;
+  margin: 4px 0;
+}
+.auth-page button, .customer-profile button { cursor: pointer; }
+.auth-page button:not(.auth-submit) { border: none; background: none; padding: 0; }
+.auth-page button:disabled { cursor: not-allowed; }
+.password-field { position: relative; }
+.password-field input { padding-right: 54px; }
+.password-field button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 48px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+.password-field img { width: 16px; opacity: .65; }
+.password-field button:hover img { opacity: 1; }
+.auth-page :is(button,a):focus-visible, .customer-profile button:focus-visible {
+  outline: 2px solid var(--primary-600);
+  outline-offset: 2px;
+}
+.auth-submit {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  background: var(--primary-600);
+  color: white;
+  font-size: 14px;
+  margin-top: 16px;
+}
+.auth-submit:hover:enabled { background: var(--primary-700); }
+.auth-submit:active:enabled { background: var(--primary-800); }
+.auth-submit:disabled { opacity: .6; }
+.forgot { text-align: left; color: var(--primary); margin: 7px 0 8px; line-height: 30px; }
+.switch-auth { margin: 8px 0 0; font-size: 14px; line-height: 40px; }
+.switch-auth a { color: var(--primary-600); margin-left: 16px; text-decoration: none; }
+.switch-auth a:hover { text-decoration: underline; }
+.social-auth { margin-top: 16px; font-size: 12px; line-height: 22px; }
+.social-auth div { display: flex; gap: 17px; justify-content: center; margin-top: 24px; }
+.social-auth img { width: 35px; height: 35px; display: block; }
+.social-auth button { display: flex; height: 35px; }
+.login .social-auth { margin-top: 31px; font-size: 16px; line-height: 29px; }
+.login .switch-auth { order: 1; margin-top: 23px; font-size: 16px; line-height: 29px; }
+.login .switch-auth a { margin: 0; }
+.terms { margin: 24px 0 0; font-size: 12px; line-height: 22px; }
+.terms span { color: var(--primary); }
+.customer-profile { max-width: 392px; margin-block: 64px; overflow-wrap: anywhere; }
+.customer-profile dt { color: var(--gray-700); font-size: 14px; }
+.customer-profile dd { margin: 0 0 16px; }
+
+@media (max-width: 760px) {
+  .auth-page, .auth-page.login { display: block; margin-block: 32px 24px; }
+  .auth-photo { display: block; width: calc(100% + 40px); max-width: none; margin-inline: -20px; height: auto; aspect-ratio: 360 / 218; }
+  .auth-page form { margin: auto; padding-top: 24px; }
+  .auth-page h1 { font-size: 16px; font-weight: 700; line-height: 22px; margin-bottom: 32px; }
+  .forgot { display: none; }
+  .register .auth-submit { order: 1; margin-top: 32px; }
+  .switch-auth { font-size: 12px; margin-top: 16px; }
+  .switch-auth a { font-size: 14px; margin-left: 12px; }
+  .login .switch-auth, .login .switch-auth a { margin-top: 32px; font-size: 12px; line-height: 17px; }
+  .social-auth, .login .social-auth { margin-top: 16px; font-size: 12px; line-height: 17px; }
+  .social-auth div { margin-top: 16px; }
+  .register .social-auth div { margin-left: min(19px, 5vw); }
+  .register .switch-auth { display: flex; justify-content: center; align-items: center; padding-right: 16px; }
+  .terms { order: 2; font-size: 10px; line-height: 14px; margin-top: 8px; }
+}
+
+html:has(.welcome[open]) { overflow: hidden; }
+.welcome {
+  width: min(854px, 94vw);
+  max-height: 94dvh;
+  padding: 72px 24px 71px;
+  border: 0;
+  color: var(--black);
+  text-align: center;
+  margin: auto;
+  bottom: min(60px, 6dvh);
+}
+.welcome::backdrop { background: rgb(0 0 0 / 48%); }
+.welcome-close {
+  position: absolute;
+  left: 24px;
+  top: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.welcome-close img { display: block; width: 24px; }
+.welcome-close:hover { background: var(--gray-200); }
+.welcome-close:focus-visible { outline: 2px solid var(--primary-600); }
+.welcome h1 { margin: 0; font-size: 32px; font-weight: 600; line-height: 55px; }
+.welcome p { margin: 31px 0 32px; font: italic 24px/64px 'Gill Sans MT', 'Gill Sans', sans-serif; }
+.welcome strong { display: block; font-size: 24px; line-height: 45px; }
+.welcome .auth-submit:disabled { display: block; margin: 33px auto 0; width: min(392px, 100%); height: 43px; opacity: 1; cursor: not-allowed; }
+@media (max-width: 760px) {
+  .welcome { width: min(318px, 94vw); padding: 40px 12px; bottom: 25px; }
+  .welcome::backdrop { background: rgb(75 68 68 / 76%); }
+  .welcome-close { left: 20px; top: 8px; }
+  .welcome h1 { font-size: 20px; font-weight: 700; line-height: 28px; }
+  .welcome p { margin: 24px 0; font-size: 16px; line-height: 17px; min-height: 34px; max-width: 278px; margin-inline: auto; }
+  .welcome strong { font-size: 12px; line-height: 20px; font-weight: 600; }
+  .welcome .auth-submit:disabled { margin-top: 24px; width: 164px; height: 40px; }
+}
+@media (max-height: 530px) { .welcome { bottom: 0; } }
